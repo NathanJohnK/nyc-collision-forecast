@@ -1,0 +1,46 @@
+{
+  "data_from": "2013-01-01",
+  "data_to": "2018-12-30",
+  "test_from": "2017-12-31",
+  "test_days": 365,
+  "test_average": 633.9780821917808,
+  "chosen_model": "Regression, calendar + weather",
+  "models": [
+    {
+      "model": "Overall average",
+      "validation_mae": 88.56967674337382,
+      "test_mae": 86.7185513525181
+    },
+    {
+      "model": "Weekday average (baseline)",
+      "validation_mae": 64.44909700764515,
+      "test_mae": 58.99743102043903
+    },
+    {
+      "model": "Regression, calendar only",
+      "validation_mae": 50.70003438389215,
+      "test_mae": 46.71562009515663
+    },
+    {
+      "model": "Regression, calendar + weather",
+      "validation_mae": 48.91493100391688,
+      "test_mae": 44.798047602250975
+    },
+    {
+      "model": "Boosted trees, calendar + weather",
+      "validation_mae": 54.151687514756034,
+      "test_mae": 49.80168111518185
+    }
+  ],
+  "interval_target": 0.8,
+  "interval_coverage": 0.810958904109589,
+  "interval_ratios": [
+    0.8992155665038343,
+    1.1307403856864888
+  ],
+  "weather_gain_per_day": 1.917572492905646,
+  "weather_gain_95ci": [
+    0.10744615534052619,
+    3.7037587652408526
+  ]
+}
