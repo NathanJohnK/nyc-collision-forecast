@@ -18,13 +18,13 @@
     },
     {
       "model": "Regression, calendar only",
-      "validation_mae": 18.921110361539192,
-      "test_mae": 22.455837111915883
+      "validation_mae": 18.921110361540546,
+      "test_mae": 22.455837111919262
     },
     {
       "model": "Regression, calendar + weather",
-      "validation_mae": 18.730313294432108,
-      "test_mae": 22.60486329661496
+      "validation_mae": 18.730313294433742,
+      "test_mae": 22.604863296616283
     },
     {
       "model": "Boosted trees, calendar + weather",
@@ -40,12 +40,12 @@
   "interval_target": 0.8,
   "interval_coverage": 0.6876712328767123,
   "interval_ratios": [
-    0.8441112935206248,
-    1.123411145032905
+    0.8441112935205646,
+    1.123411145032831
   ],
-  "weather_gain_per_day": -0.1490261846990695,
+  "weather_gain_per_day": -0.14902618469702547,
   "weather_gain_95ci": [
-    -0.5655617188755222,
-    0.28206362696926135
+    -0.565561718873258,
+    0.2820636269707306
   ]
 }
