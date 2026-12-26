@@ -9,6 +9,7 @@ Data: 2022-01-01 to 2026-12-19. Tested on 365 days from 2025-12-20 (average 231 
 | Regression, calendar only | 18.9 | 22.5 |
 | Regression, calendar + weather **(chosen)** | 18.7 | 22.6 |
 | Boosted trees, calendar + weather | 20.0 | 23.3 |
+| Neural network, calendar + weather | 19.2 | 23.3 |
 
 Error is the average miss, in collisions a day.
 

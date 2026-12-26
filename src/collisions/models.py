@@ -1,7 +1,10 @@
-"""Two baselines and three models, all with the same fit / predict interface."""
+"""Two baselines and four models, all with the same fit / predict interface."""
 import numpy as np
 import statsmodels.api as sm
 from sklearn.ensemble import HistGradientBoostingRegressor
+from sklearn.neural_network import MLPRegressor
+from sklearn.pipeline import make_pipeline
+from sklearn.preprocessing import StandardScaler
 
 from .features import CALENDAR, WEATHER, WEEKDAYS
 
@@ -66,10 +69,38 @@ class BoostedTrees:
         return self.model.predict(x[self.columns]) * np.exp(x["log_level"]).to_numpy()
 
 
+class NeuralNetwork:
+    """Deep neural network: two hidden layers of 32, on the ratio to the recent level.
+
+    Training starts from random weights, so one network can be lucky or unlucky.
+    Averaging five gives a steadier answer.
+    """
+    def __init__(self, columns, networks=5):
+        self.columns = [c for c in columns if c != "log_level"]
+        self.networks = networks
+
+    def fit(self, x, y):
+        ratio = y / np.exp(x["log_level"])
+        self.models = [
+            make_pipeline(
+                StandardScaler(),
+                MLPRegressor(hidden_layer_sizes=(32, 32), activation="relu", loss="poisson",
+                             alpha=0.01, learning_rate_init=0.001, max_iter=150, random_state=seed),
+            ).fit(x[self.columns], ratio)
+            for seed in range(self.networks)
+        ]
+        return self
+
+    def predict(self, x):
+        ratio = np.mean([m.predict(x[self.columns]) for m in self.models], axis=0)
+        return ratio * np.exp(x["log_level"]).to_numpy()
+
+
 MODELS = {
     "Overall average": OverallMean,
     "Weekday average (baseline)": WeekdayLevel,
     "Regression, calendar only": lambda: NegativeBinomial(CALENDAR),
     "Regression, calendar + weather": lambda: NegativeBinomial(CALENDAR + WEATHER),
     "Boosted trees, calendar + weather": lambda: BoostedTrees(CALENDAR + WEATHER),
+    "Neural network, calendar + weather": lambda: NeuralNetwork(CALENDAR + WEATHER),
 }

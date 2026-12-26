@@ -73,6 +73,19 @@ def test_chosen_model_beats_baseline_and_is_plausible(csv):
     assert forecast is None
 
 
+def test_neural_network_learns_and_is_repeatable(csv):
+    x = make_features(csv)
+    known = x["log_level"].notna()
+    x, y = x[known], csv.loc[known, "collisions"]
+    train, valid, _ = split(x, y)
+    build = MODELS["Neural network, calendar + weather"]
+    first = build().fit(x[train], y[train]).predict(x[valid])
+    second = build().fit(x[train], y[train]).predict(x[valid])
+    baseline = MODELS["Weekday average (baseline)"]().fit(x[train], y[train]).predict(x[valid])
+    assert np.allclose(first, second)
+    assert np.abs(first - y[valid]).mean() < np.abs(baseline - y[valid]).mean()
+
+
 # ---------- live path, with the network replaced by made-up responses ----------
 
 TODAY = pd.Timestamp("2026-12-26").date()

@@ -30,6 +30,11 @@
       "model": "Boosted trees, calendar + weather",
       "validation_mae": 20.016203528387035,
       "test_mae": 23.345289111518397
+    },
+    {
+      "model": "Neural network, calendar + weather",
+      "validation_mae": 19.16875493417782,
+      "test_mae": 23.259218202054544
     }
   ],
   "interval_target": 0.8,

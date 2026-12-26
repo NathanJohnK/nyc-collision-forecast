@@ -15,10 +15,12 @@ Tested on the final year (2018, 634 collisions a day on average), after choosing
 | Regression, calendar only | 46.7 |
 | **Regression, calendar + weather (chosen)** | **44.8** |
 | Boosted trees, calendar + weather | 49.8 |
+| Neural network, calendar + weather | 50.2 |
 
 For current data, see the [latest live run](reports/live/README.md), refreshed every Monday.
 
 - **The calendar does most of the work.** Weekday, month, holidays and the recent average cut the miss from 59.0 to 46.7.
+- **Simple beat complex.** The neural network beat the baseline but not the regression. With about 2,000 days to learn from, the extra flexibility did not pay off.
 - **Weather adds little.** It saved 1.9 collisions a day in 2018 (95% interval 0.1 to 3.7). The first live run found no gain.
 - **The 80% range contained 81% of days** in 2018. Live ranges have been less reliable, so check the figure in the latest run.
 - **Storms are a weak spot.** On 15 November 2018 there were 1,065 collisions in a snowstorm, far above the range.
@@ -59,7 +61,7 @@ pytest                                   # tests
 |---|---|
 | `src/collisions/data.py` | Loads and checks the CSV or the live feeds |
 | `src/collisions/features.py` | Weekday, month, holidays, recent average, weather |
-| `src/collisions/models.py` | Two baselines, negative binomial regression, boosted trees |
+| `src/collisions/models.py` | Two baselines, negative binomial regression, boosted trees, neural network |
 | `src/collisions/run.py` | Splits by time, picks a model, tests it, forecasts |
 | `notebooks/exploration.ipynb` | What the data looks like before modelling |
 
