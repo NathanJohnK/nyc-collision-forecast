@@ -1,51 +1,51 @@
 {
   "data_from": "2022-01-01",
-  "data_to": "2026-12-19",
-  "test_from": "2025-12-20",
+  "data_to": "2026-12-21",
+  "test_from": "2025-12-22",
   "test_days": 365,
-  "test_average": 230.8904109589041,
+  "test_average": 230.92054794520547,
   "chosen_model": "Regression, calendar + weather",
   "models": [
     {
       "model": "Overall average",
-      "validation_mae": 35.67788385254137,
-      "test_mae": 34.467712886098965
+      "validation_mae": 35.925473117428155,
+      "test_mae": 34.432751735517826
     },
     {
       "model": "Weekday average (baseline)",
-      "validation_mae": 22.27658252723379,
-      "test_mae": 24.979290983822363
+      "validation_mae": 22.24233767346251,
+      "test_mae": 24.958406788753067
     },
     {
       "model": "Regression, calendar only",
-      "validation_mae": 18.921110361540546,
-      "test_mae": 22.455837111919262
+      "validation_mae": 18.919843059722908,
+      "test_mae": 22.431856955141704
     },
     {
       "model": "Regression, calendar + weather",
-      "validation_mae": 18.730313294433742,
-      "test_mae": 22.604863296616283
+      "validation_mae": 18.737948411329892,
+      "test_mae": 22.58831546381687
     },
     {
       "model": "Boosted trees, calendar + weather",
-      "validation_mae": 20.016203528387035,
-      "test_mae": 23.345289111518397
+      "validation_mae": 19.84567416170685,
+      "test_mae": 23.217810581398947
     },
     {
       "model": "Neural network, calendar + weather",
-      "validation_mae": 19.16875493417782,
-      "test_mae": 23.259218202054544
+      "validation_mae": 19.090086840857523,
+      "test_mae": 22.40508770315855
     }
   ],
   "interval_target": 0.8,
-  "interval_coverage": 0.6876712328767123,
+  "interval_coverage": 0.6767123287671233,
   "interval_ratios": [
-    0.8441112935205646,
-    1.123411145032831
+    0.8437069547784837,
+    1.121501979094739
   ],
-  "weather_gain_per_day": -0.14902618469702547,
+  "weather_gain_per_day": -0.1564585086751655,
   "weather_gain_95ci": [
-    -0.565561718873258,
-    0.2820636269707306
+    -0.5572889080820438,
+    0.2529485197493377
   ]
 }
